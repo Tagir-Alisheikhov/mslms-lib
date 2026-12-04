@@ -1,0 +1,60 @@
+{
+  "name": "WorkContributor",
+  "type": "object",
+  "properties": {
+    "work_id": {
+      "type": "string",
+      "description": "Work identifier"
+    },
+    "author_id": {
+      "type": "string",
+      "description": "Author identifier"
+    },
+    "author_name": {
+      "type": "string",
+      "description": "Denormalized author name"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "author",
+        "editor",
+        "translator",
+        "commentator",
+        "researcher",
+        "other"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "purple",
+        "pink",
+        "yellow",
+        "gray"
+      ],
+      "description": "Contribution role"
+    }
+  },
+  "required": [
+    "work_id",
+    "author_id"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

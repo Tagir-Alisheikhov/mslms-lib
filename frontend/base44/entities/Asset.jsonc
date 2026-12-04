@@ -1,0 +1,136 @@
+{
+  "name": "Asset",
+  "type": "object",
+  "properties": {
+    "edition_id": {
+      "type": "string",
+      "description": "Edition this file belongs to"
+    },
+    "asset_type": {
+      "type": "string",
+      "enum": [
+        "pdf",
+        "epub",
+        "docx",
+        "txt",
+        "image",
+        "audio",
+        "video",
+        "cover",
+        "other"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "purple",
+        "gray",
+        "pink",
+        "yellow",
+        "red",
+        "gray",
+        "gray"
+      ],
+      "description": "Kind of file"
+    },
+    "original_filename": {
+      "type": "string"
+    },
+    "file_uri": {
+      "type": "string",
+      "description": "Private storage reference (never a public URL)"
+    },
+    "mime_type": {
+      "type": "string"
+    },
+    "file_size": {
+      "type": "number",
+      "description": "Bytes"
+    },
+    "checksum": {
+      "type": "string",
+      "description": "SHA-256 of the stored bytes"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "quarantined",
+        "processing",
+        "ready",
+        "failed",
+        "archived"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "yellow",
+        "green",
+        "red",
+        "gray"
+      ],
+      "description": "Processing state"
+    },
+    "visibility": {
+      "type": "string",
+      "enum": [
+        "public",
+        "restricted",
+        "private"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "gray"
+      ],
+      "description": "Who may download the file"
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "ar",
+        "ru",
+        "en"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "purple"
+      ]
+    },
+    "pages_count": {
+      "type": "number"
+    },
+    "duration_seconds": {
+      "type": "number"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Extracted technical metadata"
+    }
+  },
+  "required": [
+    "asset_type"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "name": "Work",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Title in the catalog language"
+    },
+    "original_title": {
+      "type": "string",
+      "description": "Title in the original language"
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL slug, unique"
+    },
+    "description": {
+      "type": "string",
+      "description": "Abstract or description of the work"
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "ar",
+        "ru",
+        "en"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "purple"
+      ],
+      "description": "Language of the work"
+    },
+    "publication_status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published",
+        "archived"
+      ],
+      "enumColors": [
+        "gray",
+        "green",
+        "yellow"
+      ],
+      "description": "Publication state"
+    },
+    "category_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Categories assigned to the work"
+    },
+    "author_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Author identifiers"
+    },
+    "author_names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Denormalized author names for listings"
+    },
+    "cover_url": {
+      "type": "string",
+      "description": "Cover image URL"
+    },
+    "featured": {
+      "type": "boolean",
+      "description": "Shown in editors' selections"
+    },
+    "search_text": {
+      "type": "string",
+      "description": "Normalized search representation, maintained by the server"
+    },
+    "views": {
+      "type": "number",
+      "description": "Public view counter"
+    }
+  },
+  "required": [
+    "title",
+    "slug"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.publication_status": "published"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

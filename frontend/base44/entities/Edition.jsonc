@@ -1,0 +1,122 @@
+{
+  "name": "Edition",
+  "type": "object",
+  "properties": {
+    "work_id": {
+      "type": "string",
+      "description": "Parent work identifier"
+    },
+    "title": {
+      "type": "string",
+      "description": "Title of this edition"
+    },
+    "edition_type": {
+      "type": "string",
+      "enum": [
+        "original",
+        "translation",
+        "revised",
+        "annotated",
+        "manuscript",
+        "reprint",
+        "other"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "purple",
+        "pink",
+        "yellow",
+        "gray",
+        "gray"
+      ],
+      "description": "Kind of edition"
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "ar",
+        "ru",
+        "en"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "purple"
+      ],
+      "description": "Language of this edition"
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "publication_year": {
+      "type": "number"
+    },
+    "editor": {
+      "type": "string"
+    },
+    "translator": {
+      "type": "string"
+    },
+    "volume_number": {
+      "type": "number"
+    },
+    "description": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published",
+        "archived"
+      ],
+      "enumColors": [
+        "gray",
+        "green",
+        "yellow"
+      ],
+      "description": "Publication state"
+    },
+    "cover_url": {
+      "type": "string"
+    },
+    "search_text": {
+      "type": "string",
+      "description": "Normalized search representation, maintained by the server"
+    }
+  },
+  "required": [
+    "work_id",
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "published"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

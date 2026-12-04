@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 42 45% 97%;
+    --foreground: 25 27% 14%;
+    --card: 40 50% 99%;
+    --card-foreground: 25 27% 14%;
+    --popover: 40 50% 99%;
+    --popover-foreground: 25 27% 14%;
+    --primary: 28 39% 33%;
+    --primary-foreground: 40 45% 97%;
+    --secondary: 34 26% 88%;
+    --secondary-foreground: 25 27% 14%;
+    --muted: 36 30% 93%;
+    --muted-foreground: 28 12% 42%;
+    --accent: 34 42% 84%;
+    --accent-foreground: 25 30% 18%;
+    --destructive: 0 55% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 35 20% 84%;
+    --input: 35 20% 84%;
+    --ring: 28 39% 42%;
+    --chart-1: 28 39% 40%;
+    --chart-2: 34 45% 62%;
+    --chart-3: 200 20% 40%;
+    --chart-4: 12 50% 55%;
+    --chart-5: 280 18% 50%;
+    --radius: 1rem;
+    --font-display: "Fraunces", "Amiri", Georgia, serif;
+    --font-body: "Inter", system-ui, sans-serif;
+    --font-arabic: "Amiri", "Times New Roman", serif;
+    --sidebar-background: 42 45% 98%;
+    --sidebar-foreground: 25 27% 20%;
+    --sidebar-primary: 28 39% 33%;
+    --sidebar-primary-foreground: 40 45% 97%;
+    --sidebar-accent: 34 26% 88%;
+    --sidebar-accent-foreground: 25 27% 14%;
+    --sidebar-border: 35 20% 84%;
+    --sidebar-ring: 28 39% 42%;
+    --player-bg: 240 6% 8%;
+    --player-fg: 40 30% 97%;
+    --player-muted: 240 5% 68%;
+    --player-accent: 141 73% 45%;
+    --player-border: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 30 11% 7%;
+    --foreground: 36 14% 87%;
+    --card: 40 4% 11%;
+    --card-foreground: 36 14% 87%;
+    --popover: 40 4% 11%;
+    --popover-foreground: 36 14% 87%;
+    --primary: 33 35% 64%;
+    --primary-foreground: 30 14% 9%;
+    --secondary: 40 5% 15%;
+    --secondary-foreground: 36 14% 87%;
+    --muted: 40 5% 13%;
+    --muted-foreground: 33 7% 62%;
+    --accent: 33 35% 64%;
+    --accent-foreground: 30 14% 9%;
+    --destructive: 0 52% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 40 4% 21%;
+    --input: 40 4% 21%;
+    --ring: 33 35% 55%;
+    --chart-1: 33 35% 62%;
+    --chart-2: 34 45% 56%;
+    --chart-3: 200 25% 60%;
+    --chart-4: 12 46% 60%;
+    --chart-5: 282 24% 62%;
+    --sidebar-background: 30 11% 9%;
+    --sidebar-foreground: 36 14% 86%;
+    --sidebar-primary: 33 35% 64%;
+    --sidebar-primary-foreground: 30 14% 9%;
+    --sidebar-accent: 40 5% 15%;
+    --sidebar-accent-foreground: 36 14% 87%;
+    --sidebar-border: 40 4% 21%;
+    --sidebar-ring: 33 35% 55%;
+  }
+
+  [data-player="glass"] {
+    --player-bg: 40 45% 99%;
+    --player-fg: 202 24% 13%;
+    --player-muted: 202 12% 42%;
+    --player-accent: 160 30% 34%;
+    --player-border: 202 24% 13%;
+  }
+
+  [data-player="classic"] {
+    --player-bg: 160 32% 20%;
+    --player-fg: 40 38% 97%;
+    --player-muted: 40 18% 76%;
+    --player-accent: 36 50% 60%;
+    --player-border: 40 38% 97%;
+  }
+
+  .dark [data-player="glass"] {
+    --player-bg: 200 20% 12%;
+    --player-fg: 40 26% 92%;
+    --player-muted: 40 10% 64%;
+    --player-accent: 152 30% 58%;
+    --player-border: 40 26% 92%;
+  }
+
+  .dark [data-player="classic"] {
+    --player-bg: 160 26% 13%;
+    --player-fg: 40 30% 94%;
+    --player-muted: 40 12% 66%;
+    --player-accent: 36 50% 62%;
+    --player-border: 40 30% 94%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  [dir="rtl"] body {
+    font-family: var(--font-arabic);
+    font-size: 1.05rem;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+
+  [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4 {
+    letter-spacing: 0;
+    font-family: var(--font-arabic);
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.45);
+  }
+}
+
+@layer utilities {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .font-arabic {
+    font-family: var(--font-arabic);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hairline {
+    @apply border-b border-border/70;
+  }
+
+  .lift {
+    @apply transition-all duration-300 ease-out hover:-translate-y-1;
+  }
+
+  .fade-up {
+    animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

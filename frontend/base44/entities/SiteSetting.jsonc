@@ -1,0 +1,73 @@
+{
+  "name": "SiteSetting",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string",
+      "description": "Setting key, e.g. site_name"
+    },
+    "value": {
+      "type": "string"
+    },
+    "value_type": {
+      "type": "string",
+      "enum": [
+        "string",
+        "number",
+        "boolean",
+        "select"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "green",
+        "purple"
+      ]
+    },
+    "group": {
+      "type": "string",
+      "enum": [
+        "general",
+        "search",
+        "uploads",
+        "interface"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "yellow",
+        "purple"
+      ]
+    },
+    "label": {
+      "type": "string"
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "key"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

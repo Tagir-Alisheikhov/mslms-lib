@@ -1,0 +1,53 @@
+{
+  "name": "AudioTrack",
+  "type": "object",
+  "properties": {
+    "collection_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "file_uri": {
+      "type": "string",
+      "description": "Private storage reference"
+    },
+    "audio_url": {
+      "type": "string",
+      "description": "Direct playable URL when the file is hosted elsewhere"
+    },
+    "duration_seconds": {
+      "type": "number"
+    },
+    "track_number": {
+      "type": "number"
+    },
+    "cover_url": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
